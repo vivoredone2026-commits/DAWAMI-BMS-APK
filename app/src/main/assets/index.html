@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061c49">
+<title>DAWAMI BMS</title>
+
+<style>
+:root {
+  --navy:#061c49;
+  --navy2:#0b2b62;
+  --blue:#174b91;
+  --gold:#e8bd62;
+  --white:#ffffff;
+  --green:#20bd83;
+  --red:#e85b65;
+  --bg:#eef2f8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:#17233b;
+}
+header{
+  background:linear-gradient(140deg,#061638,#123b78);
+  color:white;
+  padding:22px 16px 20px;
+  border-bottom:4px solid var(--gold);
+  border-radius:0 0 22px 22px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.flag{
+  font-size:27px;
+}
+.subtitle{
+  color:#c9d9f2;
+  font-size:12px;
+  margin-top:5px;
+}
+.status{
+  margin-top:18px;
+  padding:14px;
+  background:#ffffff14;
+  border:1px solid #ffffff28;
+  border-radius:15px;
+}
+.status small{color:#d3e1f5}
+.status strong{
+  display:block;
+  font-size:23px;
+  margin-top:7px;
+  color:var(--gold);
+}
+.container{
+  padding:14px;
+  max-width:700px;
+  margin:auto;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:13px;
+}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:15px 12px;
+  box-shadow:0 3px 12px #102b5010;
+  border:1px solid #e8edf5;
+}
+.card small{color:#78859a;font-size:12px}
+.card strong{
+  display:block;
+  font-size:23px;
+  color:var(--navy);
+  margin-top:8px;
+}
+.calendar{
+  background:white;
+  margin-top:15px;
+  border-radius:18px;
+  padding:14px 10px;
+  box-shadow:0 3px 12px #102b5010;
+}
+.monthbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+.monthbar button,.action{
+  border:0;
+  background:var(--navy);
+  color:white;
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:15px;
+  cursor:pointer;
+}
+.monthtitle{
+  font-size:18px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.weekdays,.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+.weekdays div{
+  text-align:center;
+  color:#748198;
+  font-size:11px;
+  padding:7px 0;
+  font-weight:bold;
+}
+.day{
+  min-height:53px;
+  border-radius:10px;
+  padding:6px 2px;
+  text-align:center;
+  position:relative;
+  font-size:14px;
+  border:1px solid #edf0f5;
+  background:#f8f9fc;
+  cursor:pointer;
+}
+.day b{display:block;font-size:15px}
+.day span{
+  display:block;
+  font-size:9px;
+  margin-top:5px;
+  font-weight:bold;
+}
+.day.work{
+  background:#d9f5e9;
+  border-color:#8cddbb;
+  color:#087a4c;
+}
+.day.rest{
+  background:#dce9ff;
+  border-color:#a9c8f8;
+  color:#164d9b;
+}
+.day.holiday{
+  box-shadow:inset 0 0 0 2px var(--gold);
+}
+.day.today{
+  outline:2px solid #e4a82c;
+  outline-offset:1px;
+}
+.day.empty{
+  background:transparent;
+  border:0;
+  cursor:default;
+}
+.legend{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+  font-size:11px;
+  margin-top:15px;
+}
+.dot{
+  display:inline-block;
+  width:10px;height:10px;
+  border-radius:3px;
+  margin-left:4px;
+}
+.green{background:#20bd83}
+.blue{background:#3979d5}
+.gold{background:#e8bd62}
+.section{
+  background:white;
+  border-radius:17px;
+  padding:16px;
+  margin-top:14px;
+  box-shadow:0 3px 12px #102b5010;
+}
+.section h3{
+  color:var(--navy);
+  margin:0 0 14px;
+  font-size:16px;
+}
+label{
+  display:block;
+  font-size:12px;
+  color:#68758a;
+  margin:12px 0 6px;
+}
+input,textarea{
+  width:100%;
+  border:1px solid #dce3ed;
+  border-radius:10px;
+  padding:12px;
+  font-size:15px;
+  background:#fbfcfe;
+  color:#17233b;
+}
+textarea{min-height:90px;resize:vertical}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.action{
+  width:100%;
+  margin-top:13px;
+  background:linear-gradient(120deg,#0a2859,#174b91);
+  font-weight:bold;
+}
+.secondary{background:#66758c}
+.info{
+  background:#f2f6fc;
+  padding:12px;
+  border-radius:10px;
+  font-size:12px;
+  color:#52627b;
+  line-height:1.8;
+  margin-top:10px;
+}
+#details{
+  line-height:1.9;
+  font-size:13px;
+  color:#4e5d75;
+}
+footer{
+  text-align:center;
+  color:#8a95a7;
+  font-size:11px;
+  padding:22px 10px;
+}
+@media(max-width:370px){
+  .day{min-height:46px}
+  .day span{font-size:8px}
+  .monthtitle{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="logo">DAWAMI BMS</div>
+      <div class="subtitle">نظام متابعة الدوام والإجازات</div>
+    </div>
+    <div class="flag">🇩🇿</div>
+  </div>
+
+  <div class="status">
+    <small>حالة دوامك اليوم</small>
+    <strong id="todayStatus">...</strong>
+    <small id="nextChange"></small>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="cards">
+    <div class="card">
+      <small>أيام العمل المتبقية</small>
+      <strong id="workLeft">0</strong>
+    </div>
+    <div class="card">
+      <small>أيام الراحة المتبقية</small>
+      <strong id="restLeft">0</strong>
+    </div>
+    <div class="card">
+      <small>عدد أيام العمل في الدورة</small>
+      <strong id="workTotal">28</strong>
+    </div>
+    <div class="card">
+      <small>عدد أيام الراحة في الدورة</small>
+      <strong id="restTotal">28</strong>
+    </div>
+  </div>
+
+  <section class="calendar">
+    <div class="monthbar">
+      <button onclick="changeMonth(-1)">❯</button>
+      <div class="monthtitle" id="monthTitle"></div>
+      <button onclick="changeMonth(1)">❮</button>
+    </div>
+
+    <div class="weekdays">
+      <div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div>
+      <div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div>
+    </div>
+
+    <div class="days" id="calendarDays"></div>
+
+    <div class="legend">
+      <span><i class="dot green"></i>عمل</span>
+      <span><i class="dot blue"></i>راحة</span>
+      <span><i class="dot gold"></i>مناسبة وطنية</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>📌 تفاصيل اليوم المختار</h3>
+    <div id="details">اضغط على أي يوم في التقويم لعرض تفاصيله.</div>
+  </section>
+
+  <section class="section">
+    <h3>⚙️ إعدادات نظام الدوام</h3>
+
+    <label>تاريخ بداية الدورة (أول يوم عمل)</label>
+    <input type="date" id="startDate">
+
+    <div class="row">
+      <div>
+        <label>أيام العمل</label>
+        <input type="number" id="workDays" min="1" max="365">
+      </div>
+      <div>
+        <label>أيام الراحة</label>
+        <input type="number" id="restDays" min="1" max="365">
+      </div>
+    </div>
+
+    <button class="action" onclick="saveSettings()">حفظ وتحديث التقويم</button>
+    <div class="info">
+      يمكنك تغيير تاريخ بداية الدورة وعدد أيام العمل والراحة في أي وقت.
+      يتم حفظ إعداداتك على الهاتف.
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>🇩🇿 المناسبات الوطنية الجزائرية</h3>
+    <div id="holidayList" class="info"></div>
+  </section>
+
+  <section class="section">
+    <h3>➕ إضافة مناسبة خاصة</h3>
+
+    <label>التاريخ</label>
+    <input type="date" id="eventDate">
+
+    <label>اسم المناسبة</label>
+    <input type="text" id="eventName" placeholder="مثلاً: عيد ميلاد">
+
+    <button class="action" onclick="addEvent()">إضافة المناسبة</button>
+
+    <label>المناسبات الخاصة المسجلة</label>
+    <div id="customList" class="info">لا توجد مناسبات مضافة.</div>
+  </section>
+
+  <section class="section">
+    <h3>📊 إحصائيات الشهر المعروض</h3>
+    <div class="row">
+      <div class="card">
+        <small>أيام العمل</small>
+        <strong id="monthWork">0</strong>
+      </div>
+      <div class="card">
+        <small>أيام الراحة</small>
+        <strong id="monthRest">0</strong>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  DAWAMI BMS · نظام الدوام الخاص بك 🇩🇿
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const defaultSettings = {
+  start:"2026-12-31",
+  work:28,
+  rest:28
+};
+
+let settings = load("dawamiSettings",defaultSettings);
+let events = load("dawamiEvents",[]);
+let viewDate = new Date();
+let selectedDate = dateKey(new Date());
+
+function load(key,fallback){
+  try{
+    const value=localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  }catch(e){return fallback}
+}
+
+function save(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+function dateKey(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function fromKey(key){
+  const [y,m,d]=key.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+
+function diffDays(a,b){
+  const one=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate());
+  const two=Date.UTC(b.getFullYear(),b.getMonth(),b.getDate());
+  return Math.round((one-two)/86400000);
+}
+
+function getCycle(key){
+  const date=fromKey(key);
+  const start=fromKey(settings.start);
+  const total=settings.work+settings.rest;
+  const difference=diffDays(date,start);
+  const position=((difference%total)+total)%total;
+  return {
+    position,
+    working:position<settings.work,
+    remaining:position<settings.work
+      ?settings.work-position
+      :total-position
+  };
+}
+
+const nationalHolidays = {
+  "01-01":"رأس السنة الميلادية",
+  "01-12":"رأس السنة الأمازيغية",
+  "05-01":"عيد العمال",
+  "07-05":"عيد الاستقلال والشباب",
+  "11-01":"ذكرى اندلاع الثورة التحريرية"
+};
+
+function getHoliday(key){
+  const monthDay=key.slice(5);
+  return nationalHolidays[monthDay] || null;
+}
+
+function getEvent(key){
+  return events.filter(e=>e.date===key);
+}
+
+function render(){
+  $("startDate").value=settings.start;
+  $("workDays").value=settings.work;
+  $("restDays").value=settings.rest;
+  renderCalendar();
+  renderStatus();
+  renderStats();
+  renderHolidays();
+  renderCustom();
+  renderDetails(selectedDate);
+}
+
+function renderCalendar(){
+  const year=viewDate.getFullYear();
+  const month=viewDate.getMonth();
+
+  const names=[
+    "يناير","فبراير","مارس","أبريل","مايو","يونيو",
+    "يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"
+  ];
+
+  $("monthTitle").textContent=names[month]+" "+year;
+
+  const first=new Date(year,month,1).getDay();
+  const count=new Date(year,month+1,0).getDate();
+  let html="";
+  let work=0,rest=0;
+
+  for(let i=0;i<first;i++){
+    html+='<div class="day empty"></div>';
+  }
+
+  const today=dateKey(new Date());
+
+  for(let d=1;d<=count;d++){
+    const key=dateKey(new Date(year,month,d));
+    const cycle=getCycle(key);
+    const holiday=getHoliday(key);
+    const custom=getEvent(key);
+
+    if(cycle.working)work++; else rest++;
+
+    let cls=cycle.working?"work":"rest";
+    if(holiday || custom.length)cls+=" holiday";
+    if(key===today)cls+=" today";
+
+    const label=holiday?"وطني":custom.length?"مناسبة":
+      cycle.working?"عمل":"راحة";
+
+    html+=`
+      <div class="day ${cls}" onclick="selectDay('${key}')">
+        <b>${d}</b>
+        <span>${label}</span>
+      </div>`;
+  }
+
+  $("calendarDays").innerHTML=html;
+  $("monthWork").textContent=work;
+  $("monthRest").textContent=rest;
+}
+
+function renderStatus(){
+  const todayKey=dateKey(new Date());
+  const cycle=getCycle(todayKey);
+
+  $("todayStatus").textContent=cycle.working?"🟢 يوم عمل":"🔵 يوم راحة";
+
+  const next= new Date();
+  next.setDate(next.getDate()+cycle.remaining);
+
+  $("nextChange").textContent=
+    cycle.working
+    ?`متبقي ${cycle.remaining} يوم عمل قبل بداية الراحة`
+    :`متبقي ${cycle.remaining} يوم راحة قبل بداية العمل`;
+
+  $("workLeft").textContent=cycle.working?cycle.remaining:0;
+  $("restLeft").textContent=cycle.working?0:cycle.remaining;
+  $("workTotal").textContent=settings.work;
+  $("restTotal").textContent=settings.rest;
+}
+
+function renderStats(){
+  const y=viewDate.getFullYear();
+  const m=viewDate.getMonth();
+  const count=new Date(y,m+1,0).getDate();
+  let work=0,rest=0;
+
+  for(let d=1;d<=count;d++){
+    const key=dateKey(new Date(y,m,d));
+    if(getCycle(key).working)work++;else rest++;
+  }
+
+  $("monthWork").textContent=work;
+  $("monthRest").textContent=rest;
+}
+
+function changeMonth(amount){
+  viewDate.setMonth(viewDate.getMonth()+amount);
+  renderCalendar();
+  renderStats();
+}
+
+function selectDay(key){
+  selectedDate=key;
+  renderDetails(key);
+}
+
+function renderDetails(key){
+  const cycle=getCycle(key);
+  const holiday=getHoliday(key);
+  const custom=getEvent(key);
+
+  let html=`<b>التاريخ:</b> ${key}<br>`;
+  html+=`<b>حالة الدوام:</b> ${cycle.working?"يوم عمل 🟢":"يوم راحة 🔵"}<br>`;
+
+  if(holiday)html+=`<b>المناسبة الوطنية:</b> ${holiday}<br>`;
+  custom.forEach(e=>{
+    html+=`<b>مناسبة خاصة:</b> ${escapeHTML(e.name)}<br>`;
+  });
+
+  if(!holiday && !custom.length){
+    html+="لا توجد مناسبات مسجلة في هذا اليوم.";
+  }
+
+  $("details").innerHTML=html;
+}
+
+function saveSettings(){
+  const start=$("startDate").value;
+  const work=Number($("workDays").value);
+  const rest=Number($("restDays").value);
+
+  if(!start || !Number.isInteger(work) || !Number.isInteger(rest)
+    || work<1 || rest<1 || work>365 || rest>365){
+    alert("يرجى إدخال تاريخ وأعداد صحيحة.");
+    return;
+  }
+
+  settings={start,work,rest};
+  save("dawamiSettings",settings);
+  render();
+  alert("تم حفظ إعدادات الدوام بنجاح.");
+}
+
+function addEvent(){
+  const date=$("eventDate").value;
+  const name=$("eventName").value.trim();
+
+  if(!date || !name){
+    alert("أدخل التاريخ واسم المناسبة.");
+    return;
+  }
+
+  events.push({date,name});
+  save("dawamiEvents",events);
+
+  $("eventDate").value="";
+  $("eventName").value="";
+  render();
+  alert("تمت إضافة المناسبة.");
+}
+
+function removeEvent(index){
+  events.splice(index,1);
+  save("dawamiEvents",events);
+  render();
+}
+
+function renderHolidays(){
+  $("holidayList").innerHTML=
+    Object.entries(nationalHolidays).map(([date,name])=>
+      `<div>🇩🇿 ${date} — ${name}</div>`
+    ).join("");
+}
+
+function renderCustom(){
+  if(!events.length){
+    $("customList").textContent="لا توجد مناسبات مضافة.";
+    return;
+  }
+
+  $("customList").innerHTML=events.map((e,i)=>
+    `<div style="padding:7px 0;border-bottom:1px solid #ddd">
+      ${escapeHTML(e.date)} — ${escapeHTML(e.name)}
+      <button onclick="removeEvent(${i})"
+       style="float:left;border:0;border-radius:7px;padding:5px 9px;background:#e85b65;color:white">
+       حذف
+      </button>
+    </div>`
+  ).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,ch=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[ch]);
+}
+
+render();
+</script>
+
+</body>
+</html>
